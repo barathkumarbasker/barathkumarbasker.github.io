@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barath Kumar Basker Portfolio — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <!-- Top Brand & Page Strip -->
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <a href="#home" class="brand" aria-label="Brand Home">
+          <!-- Template space for custom logo mark -->
+          <span class="logo-slot" aria-hidden="true"><img src="img/logo.png"></span>
+          <span class="brand-name">Barath Kumar Basker</span>
+        </a>
+        <span class="page-indicator" aria-current="page">Home</span>
+      </div>
+    </div>
+
+    <!-- Primary Numbered Navigation -->
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#home" class="nav-link"> Home</a>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <a href="#projects" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                Projects <span class="caret" aria-hidden="true">&#9662;</span>
+            </a>
+            <ul class="dropdown-menu" aria-label="Projects Submenu">
+              <li>
+                <a href="#projects-software" class="dropdown-link">
+                  Software
+                </a>
+              </li>
+              <li>
+                <a href="#projects-others" class="dropdown-link">
+                  Others
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <a href="about.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+              About
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact Me</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home" class="page-main">
+    <div class="container">
+      <!-- Top Row: About Intro (Left) + PFP Slot (Right) -->
+      <section id="about" class="intro-pfp-section" aria-label="Introduction and Profile">
+        <div class="about-intro-card">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1 class="intro-title">Barath Kumar Basker</h1>
+          <p class="intro-role">Computer Science Engineering Student &amp; Problem Solver</p>
+          <p class="intro-copy">
+            I am an aspiring Computer Science Engineer who is interested in programming, cyber security and artificial intelligence.
+          </p>
+          <div class="intro-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- Template space for Profile Picture (PFP) -->
+        <aside class="pfp-card" aria-label="Profile Picture Placeholder">
+          <div class="pfp-frame">
+            <img src="img/pfp1.jpg" alt="Barath Kumar Basker Portrait">
+          </div>
+          <p class="pfp-caption">Barath Kumar Basker Profile Picture</p>
+        </aside>
+      </section>
+
+      <!-- Middle Row: Skills (Technical & Soft) -->
+      <section class="skills-section" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <h2 id="skills-heading" class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-tree">
+          <div class="skill-branch">
+            <h3 class="skill-branch-title">Programming</h3>
+            <ul class="tag-list">
+              <li class="tag">C</li>
+              <li class="tag">Java</li>
+              <li class="tag">Python</li>
+              <li class="tag">C++ (Basics)</li>
+              <li class="tag">SQL (Basics)</li>
+            </ul>
+          </div>
+          <div class="skill-branch">
+            <h3 class="skill-branch-title">Web Development</h3>
+            <ul class="tag-list">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">Javascript (Basics)</li>
+            </ul>
+          </div>
+          <div class="skill-branch">
+            <h3 class="skill-branch-title">Technical Concepts</h3>
+            <ul class="tag-list">
+              <li class="tag">OOPS</li>
+              <li class="tag">Data Structures</li>
+              <li class="tag">Basic Cybersecurity</li>
+            </ul>
+          </div>
+          <div class="skill-branch">
+            <h3 class="skill-branch-title">Soft</h3>
+            <ul class="tag-list">
+              <li class="tag">Communication</li>
+              <li class="tag">Problem Solving</li>
+              <li class="tag">Teamwork</li>
+              <li class="tag">Time Management</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Project (View all) with Two Project Card Slots -->
+      <section id="projects" class="projects-section" aria-labelledby="projects-heading">
+        <div class="section-header projects-header">
+          <h2 id="projects-heading" class="section-title">Project</h2>
+          <a href="#projects-all" class="view-all-link">(View all) &rarr;</a>
+        </div>
+
+        <div class="project-grid">
+          <!-- Template Project Card 1 -->
+                <article id="projects-software" class="project-card">
+                    <div class="project-thumb" aria-hidden="true">
+                    <img src="img/sentinels.jpg" width="256" height="256">
+                    </div>
+                    <div class="project-body">
+                    <span class="project-badge">Software</span>
+                    <h3 class="project-title">SENTINELS: Safepath Platform</h3>
+                    <p class="project-desc">
+                        A Predictive Safety Intelligence Platform for routing you from source to destination
+                    </p>
+                    <a href="https://barathkumarbasker.github.io/SENTINELS-Safepath/" class="project-link">View details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb" aria-hidden="true">
+                    <img src="img/phishingproj.png" width="256" height="256">
+                    </div>
+                    <div class="project-body">
+                    <span class="project-badge">Software</span>
+                    <h3 class="project-title">AI Powered Phishing Investigation Lab</h3>
+                    <p class="project-desc">
+                        A Basic prototype for checking whether an email is a phishing mail or not. Built for Whitesec Cybersecurity Club
+                    </p>
+                    <a href="https://github.com/barathkumarbasker/AI-Powered-Phishing-Investigation-Lab" class="project-link">View details &rarr;</a>
+                    </div>
+                </article>
+          
+
+          <!-- Template Project Card 2 -->
+          <article id="projects-others" class="project-card">
+            <div class="project-thumb" aria-hidden="true">
+              <span>Coming Soon</span>
+            </div>
+            <div class="project-body">
+              <span class="project-badge">Others</span>
+              <h3 class="project-title">More</h3>
+              <p class="project-desc">
+                Coming Soon...
+              </p>
+              <!-- <a href="#project-2-details" class="project-link">View details &rarr;</a> -->
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">Contact Me:</p>
+      <ul class="footer-text">
+        <li>Email:<a href="mailto:barathkumarbasker2024@gmail.com" class="contact-link">barathkumarbasker2024@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/barath-kumar-basker-7a17592a4" class="contact-link">LinkedIn</a></li>
+        <li><a href="https://github.com/barathkumarbasker" class="contact-link">Github</a></li>
+        <li><a href="https://www.instagram.com/barathax/"class="contact-link">Instagram</a></li>
+        <li><a href="https://www.facebook.com/adbars.itchio/" class="contact-link">Facebook</a></li>
+      </ul>
+      <div class="footer-links">
+        <a href="about.html#about-personal">Personal</a>
+        <a href="about.html#about-history">Past and History</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

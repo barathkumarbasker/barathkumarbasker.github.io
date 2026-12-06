@@ -1,0 +1,637 @@
+/* ==========================================================================
+   Palette & Custom Properties (Light Surface)
+   ========================================================================== */
+:root {
+  --mint-light: #C6EBBE;
+  --sage-soft: #A9DBB8;
+  --espresso-dark: #230903;
+  --olive-muted: #656256;
+  --burnt-orange: #DD7230;
+
+  /* Derived Light-Surface Tokens */
+  --bg-page: #F4FBF2;          /* Soft light tint derived from #C6EBBE */
+  --bg-surface: #C6EBBE;       /* Primary light card/section tint */
+  --bg-surface-alt: #A9DBB8;   /* Secondary sage surface */
+  --text-primary: #230903;     /* High-contrast dark ink */
+  --text-secondary: #656256;   /* Muted secondary text & borders */
+  --accent: #DD7230;           /* Primary interactive accent */
+  --accent-hover: #C25E20;
+  --on-accent: #FFF9F5;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-soft: 0 6px 18px rgba(35, 9, 3, 0.08);
+  --shadow-dropdown: 0 12px 24px rgba(35, 9, 3, 0.14);
+  --transition: 0.2s ease;
+}
+
+/* ==========================================================================
+   Base Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+   Header: Top Strip + Numbered Navigation with Hover Dropdowns
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--text-secondary);
+}
+
+.top-bar {
+  background-color: var(--bg-surface-alt);
+  border-bottom: 1px solid rgba(101, 98, 86, 0.45);
+}
+
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.65rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.logo-slot {
+  width: 44px;
+  height: 36px;
+  border: 2px var(--text-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  color: var(--burnt-orange);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 1rem;
+}
+
+.page-indicator {
+  font-size: 2.0rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.4rem 1.65rem;
+  justify-self: center;
+  /* border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  border: 1px solid rgba(101, 98, 86, 0.4); */
+}
+
+.main-nav {
+  background-color: var(--bg-surface);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+  min-height: 50px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.5rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  border-bottom: 3px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.caret {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  transition: transform var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--burnt-orange);
+  border-bottom-color: var(--burnt-orange);
+  outline: none;
+}
+
+/* Hover & Keyboard Focus Dropdown */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  background-color: var(--bg-page);
+  border: 2px solid var(--text-secondary);
+  border-top: 3px solid var(--burnt-orange);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+  padding: 0.4rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  z-index: 200;
+}
+
+.has-dropdown:hover .dropdown-menu,
+.has-dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.has-dropdown:hover .caret,
+.has-dropdown:focus-within .caret {
+  transform: rotate(180deg);
+  color: var(--burnt-orange);
+}
+
+.dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.dropdown-link:hover,
+.dropdown-link:focus-visible {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+  outline: none;
+}
+
+/* ==========================================================================
+   Main Content & Sections
+   ========================================================================== */
+.page-main {
+  flex: 1;
+  padding: 2rem 0 3rem;
+}
+
+/* Top Row: About Intro (Left) + PFP (Right) */
+.intro-pfp-section {
+  display: grid;
+  grid-template-columns: 1.75fr 0.85fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 2rem;
+}
+
+.about-intro-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--text-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.eyebrow {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--burnt-orange);
+  margin-bottom: 0.25rem;
+}
+
+.intro-title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.intro-role {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.intro-copy {
+  color: var(--text-primary);
+  margin-bottom: 1.35rem;
+  max-width: 62ch;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--burnt-orange);
+  color: var(--on-accent);
+  border-color: var(--burnt-orange);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--text-primary);
+}
+
+/* PFP Template Box */
+.pfp-card {
+  background-color: var(--bg-surface-alt);
+  border: 2px solid var(--text-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.pfp-frame {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  border: 2px none var(--text-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pfp-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pfp-placeholder {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--burnt-orange);
+}
+
+.pfp-caption {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Middle Row: Skills (Technical & Soft Tree Structure)
+   ========================================================================== */
+.skills-section {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--text-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.section-title {
+  font-size: 1.45rem;
+  color: var(--text-primary);
+}
+
+.skills-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--burnt-orange);
+}
+
+.skill-branch {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.skill-branch::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 0.72rem;
+  width: 0.85rem;
+  height: 3px;
+  background-color: var(--burnt-orange);
+}
+
+.skill-branch-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tag {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--text-secondary);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Bottom Row: Project (View all) & Two Project Card Slots
+   ========================================================================== */
+.projects-section {
+  background-color: var(--bg-surface-alt);
+  border: 2px solid var(--text-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.view-all-link {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--burnt-orange);
+  transition: color var(--transition);
+}
+
+.view-all-link:hover,
+.view-all-link:focus-visible {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background-color: var(--bg-page);
+  border: 2px solid var(--text-secondary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--burnt-orange);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.project-thumb {
+  min-height: 155px;
+  background-color: var(--bg-surface);
+  border-bottom: 2px dashed var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 1rem;
+}
+
+.project-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.project-badge {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--burnt-orange);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--burnt-orange);
+  border-radius: var(--radius-sm);
+  padding: 0.15rem 0.55rem;
+}
+
+.project-title {
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.project-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.project-link {
+  margin-top: 0.35rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--burnt-orange);
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.contact-link {
+    color: var(--burnt-orange);
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--bg-surface);
+  border-top: 2px solid var(--text-secondary);
+  padding: 1.1rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--burnt-orange);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 820px) {
+  .intro-pfp-section {
+    grid-template-columns: 1fr;
+  }
+
+  .pfp-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 1rem 1.25rem;
+  }
+
+  .pfp-frame {
+    width: 96px;
+    max-width: none;
+    flex-shrink: 0;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-list {
+    gap: 0.25rem 0.75rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+    padding: 0.55rem 0.25rem;
+  }
+
+  /* Full-width dropdown inside mobile nav */
+  .dropdown-menu {
+    min-width: 185px;
+  }
+
+  .about-intro-card,
+  .skills-section,
+  .projects-section {
+    padding: 1.25rem;
+  }
+}
